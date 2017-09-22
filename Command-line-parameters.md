@@ -2,11 +2,9 @@ The following list of command shows the command lines parameters for using the i
 
 The same list can be obtained from the command line running the following command
 ```
-#!
-
 ./terrain_trees
 ```
-##USAGE##
+## USAGE
 
     ./terrain_trees {<-v [kv] -t [kt] -c [crit] -d [div] | -f [tree_file]>
                        -q [op-file | app] -s -noR} | {-g [query-ratio-quantity-type]}
@@ -85,24 +83,27 @@ The same list can be obtained from the command line running the following comman
     -vtime
           if the application has this feature, outputs detailed execution timing.
 
-###EXAMPLE[1]###
+### EXAMPLE[1]
           
-          ./terrain_trees -v 20 -c pr -d quad -s -i mesh.off
-          First it reads the mesh [mesh.off]. Then, builds a PR-T tree with kv=20 and quadtree subdivision, 
-          on which it is exploited the spatial coherence of the mesh and index. Finally, it computes the 
-          index statistics (-s).
+    ./terrain_trees -v 20 -c pr -d quad -s -i mesh.off
 
-###EXAMPLE[2]###
+    First it reads the mesh [mesh.off]. Then, builds a PR-T tree with kv=20 and quadtree subdivision, 
+    on which it is exploited the spatial coherence of the mesh and index. Finally, it computes the 
+    index statistics (-s).
+
+### EXAMPLE[2]
           
-          ./terrain_trees -f tree_file -q wvt-boxfile -i mesh.tri
-          First it reads the mesh [mesh.tri]. Then, it reads the spatial index from .tree file (gathering 
-          the tree parameters direcly from the file name) and exploits the spatial coherence of the mesh and 
-          index. Finally, it executes the windowed VT queries, using the boxes into 'boxfile'.
+    ./terrain_trees -f tree_file -q wvt-boxfile -i mesh.tri
 
-###EXAMPLE[3]###
+    First it reads the mesh [mesh.tri]. Then, it reads the spatial index from .tree file (gathering 
+    the tree parameters direcly from the file name) and exploits the spatial coherence of the mesh and 
+    index. Finally, it executes the windowed VT queries, using the boxes into 'boxfile'.
 
-          ./terrain_trees -v 20 -c pr -d quad -q crit -i mesh.soup -output
-          First it reads the soup [mesh.soup].  Then, it builds a PR-T tree index with kv=20 and with 
-          quadtree subdivision. As last generation step, it exploits the spatial coherence of the mesh and index. 
-          Then, it extracts the indexed mesh representation of the soup and it saves that in a .off file. 
-          Finally, it computes the critical points, outputting them in .vtk files for visualization purposes (-output parameter).
+### EXAMPLE[3]
+
+    ./terrain_trees -v 20 -c pr -d quad -q crit -i mesh.soup -output
+
+    First it reads the soup [mesh.soup].  Then, it builds a PR-T tree index with kv=20 and with 
+    quadtree subdivision. As last generation step, it exploits the spatial coherence of the mesh and index. 
+    Then, it extracts the indexed mesh representation of the soup and it saves that in a .off file. 
+    Finally, it computes the critical points, outputting them in .vtk files for visualization purposes (-output parameter).
